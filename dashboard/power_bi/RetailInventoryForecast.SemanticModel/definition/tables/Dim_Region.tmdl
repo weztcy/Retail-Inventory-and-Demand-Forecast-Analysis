@@ -1,0 +1,18 @@
+table Dim_Region
+	lineageTag: 9c237674-5e4c-4f99-9451-3d424d59c9b1
+
+	column Region
+		dataType: string
+		isKey
+		lineageTag: ae202ff9-c4dc-4122-91ca-0219448a7b7d
+		summarizeBy: none
+		sourceColumn: Region
+
+	partition Dim_Region = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Region = text], {{"East"}, {"South"}, {"North"}, {"West"}})
+				in
+				    Source
+

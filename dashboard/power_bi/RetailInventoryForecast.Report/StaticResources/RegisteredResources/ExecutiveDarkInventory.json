@@ -1,0 +1,91 @@
+{
+  "name": "ExecutiveDarkInventory",
+  "dataColors": [
+    "#38BDF8",
+    "#F59E0B",
+    "#10B981",
+    "#F43F5E",
+    "#A78BFA",
+    "#FB923C",
+    "#2DD4BF",
+    "#E879F9"
+  ],
+  "background": "#0B1120",
+  "foreground": "#F8FAFC",
+  "tableAccent": "#38BDF8",
+  "textClasses": {
+    "callout": {
+      "color": "#F8FAFC",
+      "fontFace": "Segoe UI Bold"
+    },
+    "title": {
+      "color": "#E2E8F0",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "header": {
+      "color": "#CBD5E1",
+      "fontFace": "Segoe UI Semibold"
+    },
+    "label": {
+      "color": "#94A3B8",
+      "fontFace": "Segoe UI"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#111827"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#1E293B"
+              }
+            },
+            "radius": 8
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#0B1120"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#060913"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

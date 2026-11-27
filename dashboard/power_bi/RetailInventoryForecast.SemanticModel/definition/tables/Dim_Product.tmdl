@@ -1,0 +1,18 @@
+table Dim_Product
+	lineageTag: 0e8f5e67-7a66-42c0-ad56-34ba5913cb5a
+
+	column 'Product ID'
+		dataType: string
+		isKey
+		lineageTag: 3c3b6766-bff3-4e92-94e3-1e14ce64a506
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	partition Dim_Product = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Product ID" = text], {{"P0001"}, {"P0002"}, {"P0003"}, {"P0004"}, {"P0005"}, {"P0006"}, {"P0007"}, {"P0008"}, {"P0009"}, {"P0010"}, {"P0011"}, {"P0012"}, {"P0013"}, {"P0014"}, {"P0015"}, {"P0016"}, {"P0017"}, {"P0018"}, {"P0019"}, {"P0020"}})
+				in
+				    Source
+

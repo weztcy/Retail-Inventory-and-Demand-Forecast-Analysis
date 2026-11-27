@@ -1,0 +1,195 @@
+table Fact_Inventory_Daily
+	lineageTag: 6699d804-a1ad-48ac-a833-3cf30dce961c
+
+	column Date
+		dataType: dateTime
+		formatString: Short Date
+		lineageTag: 5a18eb3b-6855-4e94-8173-b53d221cc347
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Store ID'
+		dataType: string
+		lineageTag: 5e375c75-6c8f-4169-bfce-c8a094f881dc
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	column 'Product ID'
+		dataType: string
+		lineageTag: 73fee2f0-6e93-49f8-8c01-52871141bfd4
+		summarizeBy: none
+		sourceColumn: Product ID
+
+	column Category
+		dataType: string
+		lineageTag: 97d663e2-8845-467d-9fc9-daa467b7d5d6
+		summarizeBy: none
+		sourceColumn: Category
+
+	column Region
+		dataType: string
+		lineageTag: 632051da-a232-4863-97f9-208938f8b839
+		summarizeBy: none
+		sourceColumn: Region
+
+	column 'Inventory Level'
+		dataType: int64
+		formatString: 0
+		lineageTag: fe622382-8d97-4762-8117-f483f5a766b7
+		summarizeBy: sum
+		sourceColumn: Inventory Level
+
+	column 'Units Sold'
+		dataType: int64
+		formatString: 0
+		lineageTag: 811af9d1-5bae-4dcd-b56e-f215551150c4
+		summarizeBy: sum
+		sourceColumn: Units Sold
+
+	column 'Units Ordered'
+		dataType: int64
+		formatString: 0
+		lineageTag: c99725fc-fd4c-4057-9153-03b100444a4e
+		summarizeBy: sum
+		sourceColumn: Units Ordered
+
+	column 'Demand Forecast'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 941f6814-622d-4edc-a5fe-c4b0cedf2b56
+		summarizeBy: sum
+		sourceColumn: Demand Forecast
+
+	column Price
+		dataType: double
+		formatString: 0.00
+		lineageTag: 27222258-0701-47f1-8fce-ab4b338c8e6a
+		summarizeBy: average
+		sourceColumn: Price
+
+	column Discount
+		dataType: int64
+		formatString: 0
+		lineageTag: 348d1c15-f0b3-4ffa-a9d3-633fa24813e9
+		summarizeBy: average
+		sourceColumn: Discount
+
+	column 'Weather Condition'
+		dataType: string
+		lineageTag: b1dbcd56-a68d-42f2-9420-f278b57dee1d
+		summarizeBy: none
+		sourceColumn: Weather Condition
+
+	column Holiday_Promotion
+		dataType: int64
+		formatString: 0
+		lineageTag: 43a895bd-3405-415a-9596-82fd6b364fc0
+		summarizeBy: none
+		sourceColumn: Holiday_Promotion
+
+	column 'Competitor Pricing'
+		dataType: double
+		formatString: 0.00
+		lineageTag: 8b675b5e-a3d2-46a3-b3ae-b11d4d7bbe79
+		summarizeBy: average
+		sourceColumn: Competitor Pricing
+
+	column Seasonality
+		dataType: string
+		lineageTag: 39d80afa-9604-4c5f-9b42-9f14fd51029e
+		summarizeBy: none
+		sourceColumn: Seasonality
+
+	column Is_Negative_Forecast
+		dataType: int64
+		formatString: 0
+		lineageTag: 61618d0d-31cf-4721-aee3-7e8ccc850a2f
+		summarizeBy: sum
+		sourceColumn: Is_Negative_Forecast
+
+	column Demand_Forecast_Clean
+		dataType: double
+		formatString: 0.00
+		lineageTag: 826e62cb-ced2-4214-9603-4de8eecf3ec8
+		summarizeBy: sum
+		sourceColumn: Demand_Forecast_Clean
+
+	column Effective_Price
+		dataType: double
+		formatString: 0.00
+		lineageTag: 64f8602c-7468-40d3-bf92-bd43fec2ff53
+		summarizeBy: average
+		sourceColumn: Effective_Price
+
+	column Revenue_Gross
+		dataType: double
+		formatString: 0.00
+		lineageTag: 4ea07da2-d09a-4af7-b3f7-8591cec923a4
+		summarizeBy: sum
+		sourceColumn: Revenue_Gross
+
+	column Revenue_Net
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5801c199-f62a-41e2-b98d-e5167a81bd31
+		summarizeBy: sum
+		sourceColumn: Revenue_Net
+
+	column Forecast_Error
+		dataType: double
+		formatString: 0.00
+		lineageTag: 86a324d4-394f-45a2-928c-e70cacadfbdb
+		summarizeBy: average
+		sourceColumn: Forecast_Error
+
+	column Forecast_Abs_Error
+		dataType: double
+		formatString: 0.00
+		lineageTag: d707fadf-2802-426f-9e06-507efcb72df3
+		summarizeBy: sum
+		sourceColumn: Forecast_Abs_Error
+
+	column Forecast_Sq_Error
+		dataType: double
+		formatString: 0.00
+		lineageTag: 7ee0f57f-2787-46cd-b38e-d018c5ecb8e5
+		summarizeBy: average
+		sourceColumn: Forecast_Sq_Error
+
+	column Sell_Through_Rate
+		dataType: double
+		formatString: 0.0000
+		lineageTag: 8429ff6d-73cf-4373-a2f7-e12f9052ebba
+		summarizeBy: average
+		sourceColumn: Sell_Through_Rate
+
+	column Stock_Status
+		dataType: string
+		lineageTag: 42db8f01-a220-4d3d-9459-9e84d1106c20
+		summarizeBy: none
+		sourceColumn: Stock_Status
+
+	partition Fact_Inventory_Daily = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents("C:\Users\Dimas\Documents\Business_Intelligence_Datasets\03. Power BI\16_Retail Inventory and Demand Forecast Analysis\dataset\retail_store_inventory.csv"), [Delimiter=",", Columns=15, Encoding=65001, QuoteStyle=QuoteStyle.Csv]),
+				    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				    RenamedPromo = Table.RenameColumns(PromotedHeaders, {{"Holiday/Promotion", "Holiday_Promotion"}}),
+				    ChangedTypes = Table.TransformColumnTypes(RenamedPromo, {{"Date", type date}, {"Store ID", type text}, {"Product ID", type text}, {"Category", type text}, {"Region", type text}, {"Inventory Level", Int64.Type}, {"Units Sold", Int64.Type}, {"Units Ordered", Int64.Type}, {"Demand Forecast", type number}, {"Price", type number}, {"Discount", Int64.Type}, {"Weather Condition", type text}, {"Holiday_Promotion", Int64.Type}, {"Competitor Pricing", type number}, {"Seasonality", type text}}, "en-US"),
+				    Trimmed = Table.TransformColumns(ChangedTypes, {{"Store ID", Text.Trim, type text}, {"Product ID", Text.Trim, type text}, {"Category", Text.Trim, type text}, {"Region", Text.Trim, type text}, {"Weather Condition", Text.Trim, type text}, {"Seasonality", Text.Trim, type text}}),
+				    AddNegFlag = Table.AddColumn(Trimmed, "Is_Negative_Forecast", each if [Demand Forecast] < 0 then 1 else 0, Int64.Type),
+				    AddCleanFc = Table.AddColumn(AddNegFlag, "Demand_Forecast_Clean", each if [Demand Forecast] < 0 then 0 else Number.Round([Demand Forecast], 2), type number),
+				    AddEffPrice = Table.AddColumn(AddCleanFc, "Effective_Price", each Number.Round([Price] * (1 - [Discount] / 100), 4), type number),
+				    AddRevGross = Table.AddColumn(AddEffPrice, "Revenue_Gross", each Number.Round([Units Sold] * [Price], 2), type number),
+				    AddRevNet = Table.AddColumn(AddRevGross, "Revenue_Net", each Number.Round([Units Sold] * [Effective_Price], 2), type number),
+				    AddFcErr = Table.AddColumn(AddRevNet, "Forecast_Error", each Number.Round([Units Sold] - [Demand_Forecast_Clean], 4), type number),
+				    AddFcAbs = Table.AddColumn(AddFcErr, "Forecast_Abs_Error", each Number.Round(Number.Abs([Forecast_Error]), 4), type number),
+				    AddFcSq = Table.AddColumn(AddFcAbs, "Forecast_Sq_Error", each Number.Round([Forecast_Error] * [Forecast_Error], 4), type number),
+				    AddSTR = Table.AddColumn(AddFcSq, "Sell_Through_Rate", each if [Inventory Level] > 0 then Number.Round([Units Sold] / [Inventory Level], 4) else 0, type number),
+				    AddStatus = Table.AddColumn(AddSTR, "Stock_Status", each if [Sell_Through_Rate] >= 0.8 then "Stok Ketat (>=80%)" else if [Sell_Through_Rate] < 0.3 then "Overstock (<30%)" else "Seimbang (30-80%)", type text)
+				in
+				    AddStatus
+

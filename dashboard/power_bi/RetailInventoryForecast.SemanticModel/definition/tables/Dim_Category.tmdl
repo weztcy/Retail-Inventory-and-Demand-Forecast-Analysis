@@ -1,0 +1,18 @@
+table Dim_Category
+	lineageTag: 1df900f8-c638-4eae-afc7-34b57d610dd1
+
+	column Category
+		dataType: string
+		isKey
+		lineageTag: 5c49d1fe-58f4-4324-9ef0-72c7da4b5196
+		summarizeBy: none
+		sourceColumn: Category
+
+	partition Dim_Category = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Category = text], {{"Furniture"}, {"Groceries"}, {"Clothing"}, {"Toys"}, {"Electronics"}})
+				in
+				    Source
+

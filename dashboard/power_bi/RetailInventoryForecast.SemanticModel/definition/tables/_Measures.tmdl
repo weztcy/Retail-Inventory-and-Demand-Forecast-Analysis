@@ -1,0 +1,86 @@
+table _Measures
+	lineageTag: 8c2dff0a-05d2-44be-b4ac-9f6b041f16ad
+
+	measure 'Total Unit Terjual' = SUM(Fact_Inventory_Daily[Units Sold])
+		formatString: #,0
+		lineageTag: 479275d9-afd1-451c-aad5-03ce87687b10
+
+	measure 'Rata-rata Unit Terjual' = AVERAGE(Fact_Inventory_Daily[Units Sold])
+		formatString: #,0.0
+		lineageTag: 36f17e57-6527-4bdb-85c9-9a6824663a8b
+
+	measure 'Total Demand Forecast' = SUM(Fact_Inventory_Daily[Demand_Forecast_Clean])
+		formatString: #,0
+		lineageTag: 1b102d5b-21eb-4aa0-a49c-e62c5c36c5c2
+
+	measure 'Total Unit Dipesan' = SUM(Fact_Inventory_Daily[Units Ordered])
+		formatString: #,0
+		lineageTag: 28b50469-7796-438f-a2eb-9694055cd013
+
+	measure 'Rata-rata Unit Dipesan' = AVERAGE(Fact_Inventory_Daily[Units Ordered])
+		formatString: #,0.0
+		lineageTag: 23665bf4-b77b-4666-a690-f9505f90767f
+
+	measure 'Rata-rata Stok Harian' = AVERAGE(Fact_Inventory_Daily[Inventory Level])
+		formatString: #,0.0
+		lineageTag: 22e352ca-96e6-40c4-ba25-f82d9595b1bd
+
+	measure 'Total Inventory' = SUM(Fact_Inventory_Daily[Inventory Level])
+		formatString: #,0
+		lineageTag: 29197fda-1c5e-415b-8654-90dfba238a77
+
+	measure 'Net Revenue' = SUM(Fact_Inventory_Daily[Revenue_Net])
+		formatString: $#,0.00,,"M";-$#,0.00,,"M";$0
+		lineageTag: 5b057363-08e0-454f-a0ac-b9706755e4d1
+
+	measure 'Net Revenue Penuh' = SUM(Fact_Inventory_Daily[Revenue_Net])
+		formatString: $#,0
+		lineageTag: a7fa7ed0-e4dd-4c56-b850-d22c892bba65
+
+	measure 'MAE Forecast' = AVERAGE(Fact_Inventory_Daily[Forecast_Abs_Error])
+		formatString: 0.00
+		lineageTag: 8f93894f-f3d6-4b64-af2b-85960e9e421a
+
+	measure 'RMSE Forecast' = SQRT(AVERAGE(Fact_Inventory_Daily[Forecast_Sq_Error]))
+		formatString: 0.00
+		lineageTag: 6dc483fa-fc8d-4b59-8294-d22f44e056fc
+
+	measure 'Bias Forecast' = AVERAGE(Fact_Inventory_Daily[Forecast_Error])
+		formatString: +0.00;-0.00;0.00
+		lineageTag: 1d22688e-4d02-4673-b152-fc6eab476646
+
+	measure 'WAPE (%)' = DIVIDE(SUM(Fact_Inventory_Daily[Forecast_Abs_Error]), [Total Unit Terjual], 0)
+		formatString: 0.00%
+		lineageTag: b443c107-78f8-4d7d-a214-aba6033c8234
+
+	measure 'Akurasi Forecast (%)' = IF(ISBLANK([Total Unit Terjual]), BLANK(), 1 - [WAPE (%)])
+		formatString: 0.00%
+		lineageTag: e27a4383-d7e5-45a3-818e-d0be181f7f66
+
+	measure 'Sell-Through Rate (%)' = DIVIDE([Total Unit Terjual], [Total Inventory], 0)
+		formatString: 0.00%
+		lineageTag: f0c2b0b6-8a0c-4d57-9067-f5aed4b30dea
+
+	measure 'Overstock Share (%)' = DIVIDE(CALCULATE(COUNTROWS(Fact_Inventory_Daily), Fact_Inventory_Daily[Stock_Status] = "Overstock (<30%)"), COUNTROWS(Fact_Inventory_Daily), 0)
+		formatString: 0.00%
+		lineageTag: 12b5784f-1950-4157-bdaa-e06d20a8588e
+
+	measure 'Stok Ketat Share (%)' = DIVIDE(CALCULATE(COUNTROWS(Fact_Inventory_Daily), Fact_Inventory_Daily[Stock_Status] = "Stok Ketat (>=80%)"), COUNTROWS(Fact_Inventory_Daily), 0)
+		formatString: 0.00%
+		lineageTag: 5a8a8358-04c7-4a24-ae77-b2b3711f252e
+
+	column Dummy
+		dataType: int64
+		isHidden
+		lineageTag: 228451d6-3745-439d-a2be-76f84f653726
+		summarizeBy: none
+		sourceColumn: Dummy
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Dummy = Int64.Type], {})
+				in
+				    Source
+

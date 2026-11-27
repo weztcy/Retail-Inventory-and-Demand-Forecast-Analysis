@@ -1,0 +1,27 @@
+table Dim_Stock_Status
+	lineageTag: 2ef53d18-5ec8-454b-a8ed-e741930ac2cf
+
+	column Stock_Status
+		dataType: string
+		isKey
+		lineageTag: 5e4a91af-de5e-4d5c-b010-6bdd8393f55d
+		summarizeBy: none
+		sourceColumn: Stock_Status
+		sortByColumn: SortOrder
+
+	column SortOrder
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 959a7527-6e2f-4b47-b690-54e236817d5a
+		summarizeBy: none
+		sourceColumn: SortOrder
+
+	partition Dim_Stock_Status = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [Stock_Status = text, SortOrder = Int64.Type], {{"Stok Ketat (>=80%)", 1}, {"Seimbang (30-80%)", 2}, {"Overstock (<30%)", 3}})
+				in
+				    Source
+

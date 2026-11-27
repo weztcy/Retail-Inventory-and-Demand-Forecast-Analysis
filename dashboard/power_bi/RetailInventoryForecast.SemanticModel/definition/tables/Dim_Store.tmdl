@@ -1,0 +1,18 @@
+table Dim_Store
+	lineageTag: eedadef0-0907-4756-9066-d74ac456c78a
+
+	column 'Store ID'
+		dataType: string
+		isKey
+		lineageTag: 7d86fc7f-1ff4-4011-b118-9bf2e3be7cd2
+		summarizeBy: none
+		sourceColumn: Store ID
+
+	partition Dim_Store = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [#"Store ID" = text], {{"S001"}, {"S002"}, {"S003"}, {"S004"}, {"S005"}})
+				in
+				    Source
+

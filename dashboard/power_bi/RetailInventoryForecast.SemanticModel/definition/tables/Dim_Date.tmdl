@@ -1,0 +1,72 @@
+table Dim_Date
+	lineageTag: 65516350-e519-4b3c-9880-3e600f6f6ac6
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Short Date
+		lineageTag: 107871af-4bee-4a01-a551-a83499697084
+		summarizeBy: none
+		sourceColumn: Date
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Tahun
+		dataType: int64
+		formatString: 0
+		lineageTag: 0b5e285e-5fb6-4024-a74c-f4147791cb59
+		summarizeBy: none
+		sourceColumn: Tahun
+
+	column BulanAngka
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: d663e7c5-aa9f-48fc-84b1-577fd5fbfee7
+		summarizeBy: none
+		sourceColumn: BulanAngka
+
+	column Bulan
+		dataType: string
+		lineageTag: 4554001a-4259-4240-92e1-7775bb319ffb
+		summarizeBy: none
+		sourceColumn: Bulan
+		sortByColumn: BulanAngka
+
+	column TahunBulanSort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 23498ae0-cade-4b9f-8fc2-88c650594855
+		summarizeBy: none
+		sourceColumn: TahunBulanSort
+
+	column Tahun-Bulan
+		dataType: string
+		lineageTag: 26414692-c5e5-44d6-9f6e-09d2ad3f0038
+		summarizeBy: none
+		sourceColumn: Tahun-Bulan
+		sortByColumn: TahunBulanSort
+
+	column Kuartal
+		dataType: string
+		lineageTag: 2aaf760b-4f3a-4349-bc18-dd7a8868ae39
+		summarizeBy: none
+		sourceColumn: Kuartal
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    Dates = List.Dates(#date(2022, 1, 1), 731, #duration(1, 0, 0, 0)),
+				    ToTable = Table.FromList(Dates, Splitter.SplitByNothing(), {"Date"}),
+				    Typed = Table.TransformColumnTypes(ToTable, {"Date", type date}),
+				    AddYear = Table.AddColumn(Typed, "Tahun", each Date.Year([Date]), Int64.Type),
+				    AddMonthNum = Table.AddColumn(AddYear, "BulanAngka", each Date.Month([Date]), Int64.Type),
+				    AddMonth = Table.AddColumn(AddMonthNum, "Bulan", each Date.ToText([Date], "MMM", "en-US"), type text),
+				    AddYMSort = Table.AddColumn(AddMonth, "TahunBulanSort", each [Tahun] * 100 + [BulanAngka], Int64.Type),
+				    AddYM = Table.AddColumn(AddYMSort, "Tahun-Bulan", each Date.ToText([Date], "yyyy-MM"), type text),
+				    AddQ = Table.AddColumn(AddYM, "Kuartal", each "Q" & Number.ToText(Date.QuarterOfYear([Date])), type text)
+				in
+				    AddQ
+

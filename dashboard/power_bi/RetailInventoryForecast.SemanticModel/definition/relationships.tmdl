@@ -1,0 +1,24 @@
+relationship fb72f599-d06b-4154-9add-c31f9b0a20b9
+	fromColumn: Fact_Inventory_Daily.Date
+	toColumn: Dim_Date.Date
+
+relationship c7977f3b-1d6e-43b1-982d-a2a70e64fb73
+	fromColumn: Fact_Inventory_Daily.'Store ID'
+	toColumn: Dim_Store.'Store ID'
+
+relationship 82159044-6301-473c-b8db-84ee8c9751cf
+	fromColumn: Fact_Inventory_Daily.'Product ID'
+	toColumn: Dim_Product.'Product ID'
+
+relationship cd2bd201-ce22-4a68-a664-8ed00fb0ee13
+	fromColumn: Fact_Inventory_Daily.Category
+	toColumn: Dim_Category.Category
+
+relationship 852af4fd-bad0-4a5d-b096-8fd2597d24d3
+	fromColumn: Fact_Inventory_Daily.Region
+	toColumn: Dim_Region.Region
+
+relationship 5f146b87-e582-4297-890a-2e4c7a549eb5
+	fromColumn: Fact_Inventory_Daily.Stock_Status
+	toColumn: Dim_Stock_Status.Stock_Status
+
