@@ -34,7 +34,7 @@ The analysis operates on a balanced daily panel dataset (`5 stores × 20 product
 | Dataset | Source | Period | Rows | Columns | Format |
 |---|---|---|---:|---:|---|
 | [retail_store_inventory.csv](dataset/retail_store_inventory.csv) | Raw multi-store daily inventory & demand panel (`dataset/`) | 2022-01-01 to 2024-01-01 | 73,100 | 15 | CSV |
-| [retail_store_inventory_cleaned.csv](dataset/retail_store_inventory_cleaned.csv) | Cleaned & feature-engineered output (`script/02_clean_transform.py`) | 2022-01-01 to 2024-01-01 | 73,100 | 42 | CSV |
+| [retail_store_inventory_cleaned.csv](dataset/retail_store_inventory_cleaned.csv) | Cleaned & feature-engineered output (`scripts/02_clean_transform.py`) | 2022-01-01 to 2024-01-01 | 73,100 | 42 | CSV |
 
 ## Tech Stack
 
@@ -66,7 +66,7 @@ All ten analytical stages are completed and documented in sequence inside the `r
 
 ## Data Cleaning
 
-Data profiling across all 73,100 rows and 15 raw columns confirmed `100%` completeness (`0` missing cells) and `100%` composite-key uniqueness across `(Date, Store ID, Product ID)`, while exposing `673` invalid negative `Demand Forecast` entries (`-9.99` to `-0.01`) occurring exclusively on low-sales days (`0`–`9` units sold). All cleaning rules are preserved identically in [02_clean_transform.py](script/02_clean_transform.py) and the Power Query M script in [dax_and_m_definitions.md](script/dax_and_m_definitions.md).
+Data profiling across all 73,100 rows and 15 raw columns confirmed `100%` completeness (`0` missing cells) and `100%` composite-key uniqueness across `(Date, Store ID, Product ID)`, while exposing `673` invalid negative `Demand Forecast` entries (`-9.99` to `-0.01`) occurring exclusively on low-sales days (`0`–`9` units sold). All cleaning rules are preserved identically in [02_clean_transform.py](scripts/02_clean_transform.py) and the Power Query M script in [dax_and_m_definitions.md](scripts/dax_and_m_definitions.md).
 
 | Issue Identified | Affected Field | Row Count | Treatment Applied | Impact |
 |---|---|---:|---|---|
@@ -101,7 +101,7 @@ Cardinality profiling revealed that `Store ID` appears across all four `Region` 
 
 ## Statistical Analysis
 
-Formal parametric and non-parametric tests executed in [03_eda_and_analysis.py](script/03_eda_and_analysis.py) evaluate whether observed differences across bias, promotions, pricing, segments, and replenishment orders reflect genuine operational signals or random uniformity.
+Formal parametric and non-parametric tests executed in [03_eda_and_analysis.py](scripts/03_eda_and_analysis.py) evaluate whether observed differences across bias, promotions, pricing, segments, and replenishment orders reflect genuine operational signals or random uniformity.
 
 | Statistical Test | Variables Tested | Test Statistic | p-value | Conclusion |
 |---|---|---|---|---|
@@ -115,7 +115,7 @@ Formal parametric and non-parametric tests executed in [03_eda_and_analysis.py](
 | One-way ANOVA | `Units Sold` across `Category` / `Region` / `Season` / `Weather` | `F = 0.651–2.333` | `0.072–0.582` | Uniform sales distributions across segments (characteristic of synthetic benchmarks) |
 
 ```python
-# Excerpt from script/03_eda_and_analysis.py
+# Excerpt from scripts/03_eda_and_analysis.py
 t_bias, p_bias = stats.ttest_1samp(df["Forecast_Error"], 0.0)
 r_inv_sold, p_inv_sold = stats.pearsonr(df["Inventory Level"], df["Units Sold"])
 r_inv_ord, p_inv_ord = stats.pearsonr(df["Inventory Level"], df["Units Ordered"])
@@ -160,9 +160,9 @@ flowchart LR
     G --> J["10-Stage Reports & Deck<br/>reports/ & presentation/"]
 ```
 
-1. **Profile Raw Data:** [01_profile_data.py](script/01_profile_data.py) inspects schema types, null counts, composite keys, and domain anomalies (`673` negative forecasts).
-2. **Clean & Engineer Features:** [02_clean_transform.py](script/02_clean_transform.py) outputs [retail_store_inventory_cleaned.csv](dataset/retail_store_inventory_cleaned.csv) with clipped forecasts, net pricing/revenue, error metrics, and stock regimes.
-3. **Run Statistical Validation:** [03_eda_and_analysis.py](script/03_eda_and_analysis.py) computes segmented KPIs, correlations, t-tests, and ANOVA results into [analysis_summary.json](script/analysis_summary.json).
+1. **Profile Raw Data:** [01_profile_data.py](scripts/01_profile_data.py) inspects schema types, null counts, composite keys, and domain anomalies (`673` negative forecasts).
+2. **Clean & Engineer Features:** [02_clean_transform.py](scripts/02_clean_transform.py) outputs [retail_store_inventory_cleaned.csv](dataset/retail_store_inventory_cleaned.csv) with clipped forecasts, net pricing/revenue, error metrics, and stock regimes.
+3. **Run Statistical Validation:** [03_eda_and_analysis.py](scripts/03_eda_and_analysis.py) computes segmented KPIs, correlations, t-tests, and ANOVA results into [analysis_summary.json](scripts/analysis_summary.json).
 4. **Build Semantic Model & Dashboard:** [RetailInventoryForecast.pbip](dashboard/power_bi/RetailInventoryForecast.pbip) applies identical Power Query M logic, builds a 7-table Star Schema (`TMDL`), evaluates 17 DAX measures, and renders the single-page executive dashboard.
 
 ## Dashboard
@@ -188,7 +188,7 @@ The `1920 × 1080` (`16:9`) canvas places the title and four global dropdown sli
 
 **Deliverable & Live Access:**
 - **Power BI Project File:** [RetailInventoryForecast.pbip](dashboard/power_bi/RetailInventoryForecast.pbip)
-- **M & DAX Reference:** [dax_and_m_definitions.md](script/dax_and_m_definitions.md)
+- **M & DAX Reference:** [dax_and_m_definitions.md](scripts/dax_and_m_definitions.md)
 - **Full-Resolution Export:** [dashboard_power_bi_16x9.png](dashboard/exports/dashboard_power_bi_16x9.png)
 
 ## Data Visualizations
@@ -332,11 +332,11 @@ All profiling, data cleaning, feature engineering, and statistical hypothesis te
    ```
 3. **Run data profiling, cleaning/transformation, and statistical analysis scripts in order:**
    ```bash
-   python script/01_profile_data.py
-   python script/02_clean_transform.py
-   python script/03_eda_and_analysis.py
+   python scripts/01_profile_data.py
+   python scripts/02_clean_transform.py
+   python scripts/03_eda_and_analysis.py
    ```
-4. **Verify generated outputs:** Confirm that `dataset/retail_store_inventory_cleaned.csv` (`73,100 × 42`) and `script/analysis_summary.json` are regenerated cleanly without errors.
+4. **Verify generated outputs:** Confirm that `dataset/retail_store_inventory_cleaned.csv` (`73,100 × 42`) and `scripts/analysis_summary.json` are regenerated cleanly without errors.
 5. **Open the Power BI Project:** Launch [RetailInventoryForecast.pbip](dashboard/power_bi/RetailInventoryForecast.pbip) in Microsoft Power BI Desktop, update the CSV file path in Power Query M (`Fact_Inventory_Daily`) if moving across machines, and click **Refresh** to reload all 73,100 rows and DAX measures.
 
 ## Contributing
@@ -346,7 +346,7 @@ Contributions, analytical reviews, and dashboard enhancements are welcome throug
 1. Fork the repository.
 2. Create a feature branch for your change (`git checkout -b feature/your-enhancement`).
 3. Make your changes to scripts, Power BI TMDL/PBIR definitions, or documentation.
-4. Validate Python outputs (`script/01_profile_data.py` through `script/03_eda_and_analysis.py`) and DAX measure consistency.
+4. Validate Python outputs (`scripts/01_profile_data.py` through `scripts/03_eda_and_analysis.py`) and DAX measure consistency.
 5. Commit and push your branch to your fork.
 6. Open a pull request with a clear explanation of the analytical or technical improvement.
 
